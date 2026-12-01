@@ -121,11 +121,26 @@ theorem extent_not_none_iff (S : PredSet L) :
     have hall := (extent_none_iff a S).mp heq
     exact hall x hx hr
 
+/-- `extentOf` answers `.none` for an empty comparison class as well as for a
+nonempty class in which the reason never occurs; the extent alone does not
+tell the two apart. -/
+theorem extent_none_of_empty (S : PredSet L) (h : ∀ x, ¬ S x) :
+    a.extentOf S = .none :=
+  (a.extent_none_iff S).mpr fun x hx _ => h x hx
+
 theorem wheel_valid_iff :
     a.wheelVerdict = .valid ↔ a.anvaya ∧ a.vyatireka := by
   classical
   rw [wheelVerdict, valid_iff, extent_none_iff, extent_not_none_iff]
   exact and_comm
+
+/-- An empty similar class (no locus other than the subject has the sadhya)
+rules out the verdict `.valid`, because the second mark needs a witness. -/
+theorem not_valid_of_sapaksa_empty (h : ∀ x, ¬ a.sapaksa x) :
+    a.wheelVerdict ≠ .valid := by
+  intro hv
+  obtain ⟨x, hx, _⟩ := (a.wheel_valid_iff.mp hv).1
+  exact h x hx
 
 theorem wheel_contradictory_iff :
     a.wheelVerdict = .contradictory ↔
@@ -168,6 +183,9 @@ inductive Locus where
 
 open Locus
 
+/-- In this example the sadhya and the reason are the same predicate, so the
+reason occurs in every similar instance: cell 2 (`.all`, `.none`).  For a reason
+that occurs in only some similar instances, see `effort` (cell 8) below. -/
 def smoke : Anumana Locus where
   paksa := .mountain
   sadhya := fun x => x ≠ .lake
@@ -220,5 +238,41 @@ theorem audible_inconclusive : audible.wheelVerdict = .inconclusive := by
     intro x hx hr
     exact hx.1 hr
   simp [Anumana.wheelVerdict, hs, hv, hetucakra]
+
+/-! ## Cell 8: a reason present in only some similar instances
+
+"Sound is non-eternal, because it is produced by effort."  Pots and lightning
+are both non-eternal, but only pots are produced by effort; space is eternal
+and not produced.  The reason is present in some similar instances and absent
+from every dissimilar one: cell 8 (`.some`, `.none`), also valid. -/
+
+inductive Product where
+  | sound | pot | lightning | space
+  deriving DecidableEq, Repr
+
+def effort : Anumana Product where
+  paksa := .sound
+  sadhya := fun x => x ≠ .space
+  reason := fun x => x = .sound ∨ x = .pot
+
+theorem effort_cell8 :
+    effort.extentOf effort.sapaksa = .some ∧
+      effort.extentOf effort.vipaksa = .none ∧
+      effort.wheelVerdict = .valid := by
+  classical
+  have hs : effort.extentOf effort.sapaksa = .some := by
+    have hex : ∃ x, effort.sapaksa x ∧ effort.reason x :=
+      ⟨.pot, ⟨by simp [effort], by simp [effort]⟩, Or.inr rfl⟩
+    have hnot : ¬ ∀ x, effort.sapaksa x → effort.reason x := by
+      intro hall
+      have h := hall .lightning ⟨by simp [effort], by simp [effort]⟩
+      simp [effort] at h
+    unfold Anumana.extentOf
+    rw [if_pos hex, if_neg hnot]
+  have hv : effort.extentOf effort.vipaksa = .none := by
+    rw [Anumana.extent_none_iff]
+    intro x hx hr
+    cases x <;> simp_all [effort, Anumana.vipaksa]
+  exact ⟨hs, hv, by simp [Anumana.wheelVerdict, hs, hv, hetucakra]⟩
 
 end BuddhistComparativeLogic.Hetucakra

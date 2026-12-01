@@ -23,10 +23,15 @@ text \<open>
   absence from every dissimilar instance (異品遍無性). We formalize the
   wheel, prove that its "valid" cells are exactly the reasons satisfying
   the second and third marks, and then prove a point often blurred in
-  informal presentations: the three marks are \<^emph>\<open>not\<close> deductively sufficient
-  for the thesis. Absence from the dissimilar instances gives pervasion of
-  the reason by the sadhya \<^emph>\<open>off the subject\<close>; extending it to the subject
-  needs a uniformity assumption, which is stated explicitly.
+  informal presentations: in this encoding the three marks are
+  \<^emph>\<open>not\<close> deductively sufficient for the thesis. Absence from the dissimilar
+  instances gives pervasion of the reason by the sadhya \<^emph>\<open>off the subject\<close>;
+  extending it to the subject needs a uniformity assumption, which is stated
+  explicitly. This is a property of the reading adopted here, in which the
+  similar and dissimilar classes exclude the subject; it is not offered as a
+  claim about Dignaga's own account. Under an inclusive reading of the
+  dissimilar class, the first and third marks already entail the thesis.
+  The Lean audit \<open>InferenceScope\<close> states this scope precisely.
 \<close>
 
 subsection \<open>The wheel as a table\<close>
@@ -164,7 +169,9 @@ text \<open>
   The same reason with a different hidden truth: the mountain has smoke but
   \<^emph>\<open>no\<close> fire. The wheel still says Valid -- every mark holds, since the
   marks never look at the subject's sadhya -- and the thesis is false. This
-  is the precise sense in which Dignaga's inference is not deductive.
+  is the precise sense in which the wheel, read with the subject excluded
+  from both comparison classes as in this encoding, is not deductive; see
+  the scope note at the head of this theory.
 \<close>
 
 interpretation nofire: anumana Mountain "\<lambda>l. l = Kitchen" "\<lambda>l. l \<noteq> Lake" .

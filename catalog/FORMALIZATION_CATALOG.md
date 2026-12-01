@@ -731,7 +731,7 @@ The declaration totals are lexical counts, not measures of mathematical depth.
 - **Target:** Dignāga's wheel of reasons
 - **Formal scope:** A bare Lean port of `isabelle/Buddhist/Pramana/Dignaga_Hetucakra.thy`.  The object-language predicates are `Prop`-valued; this makes explicit a distinction that Isabelle/HOL's `bool` type leaves implicit.
 - **Assumption boundary:** Locale/record fields expose the doctrinal and semantic premises mirrored from the Isabelle theory.
-- **Checked inventory:** 17 definitions/types, 15 theorems/lemmas, 0 examples; imports 1 direct module(s).
+- **Checked inventory:** 19 definitions/types, 18 theorems/lemmas, 0 examples; imports 1 direct module(s).
 - **Provenance:** `isabelle_port`; Isabelle theory units: `Dignaga_Hetucakra`.
 - **Historical status:** `work_level`; primary: none registered; secondary/formal: `internal-isabelle-port`, `chi-1969`, `iwata-2002-hetucakra`, `tillemans-2004-inductiveness`, `katsura-2004-example`, `oetke-2004-example`. Iwata documents the wheel classification. Tillemans 2004 pp. 252-258 and Katsura 2004 p. 149 discuss subject exclusion and the known inferential gap. The finite predicates and subject-erasure implementation are modern diagnostics of that established issue, not a new objection to Dignaga.
 - **Limit:** A semantic headline-result port, not a declaration-for-declaration translation or proof of the premises.
