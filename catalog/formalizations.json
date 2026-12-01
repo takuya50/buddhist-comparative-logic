@@ -42,8 +42,8 @@
       "not_applicable": 3
     },
     "declaration_counts": {
-      "definitions_and_types": 1802,
-      "theorems_and_lemmas": 1977,
+      "definitions_and_types": 1804,
+      "theorems_and_lemmas": 1980,
       "examples": 0
     }
   },
@@ -2750,7 +2750,7 @@
     {
       "module": "BuddhistComparativeLogic.Buddhist.Pramana.Hetucakra",
       "path": "lean/BuddhistComparativeLogic/Buddhist/Pramana/Hetucakra.lean",
-      "sha256": "e5dc6db4b62ae35f2b8a3a05aa3d102ce06cbbcd1a6ec60a6e130b31b7b77a81",
+      "sha256": "5b1f73cfdbcc1c2c3c8cc6f67ee914ff9d5822205dbb1cfefe90d0632ac442eb",
       "title": "Dignāga's wheel of reasons",
       "formal_scope": "A bare Lean port of `isabelle/Buddhist/Pramana/Dignaga_Hetucakra.thy`.  The object-language predicates are `Prop`-valued; this makes explicit a distinction that Isabelle/HOL's `bool` type leaves implicit.",
       "imports": [
@@ -2764,18 +2764,21 @@
         "contradictory_iff",
         "extent_none_iff",
         "extent_not_none_iff",
+        "extent_none_of_empty",
         "wheel_valid_iff",
+        "not_valid_of_sapaksa_empty",
         "wheel_contradictory_iff",
         "vyatireka_gives_vyapti_off_paksa",
         "contradictory_indicates_absence",
         "sound_under_uniformity",
         "smoke_valid",
         "no_deductive_soundness",
-        "audible_inconclusive"
+        "audible_inconclusive",
+        "effort_cell8"
       ],
       "declaration_counts": {
-        "definitions_and_types": 17,
-        "theorems_and_lemmas": 15,
+        "definitions_and_types": 19,
+        "theorems_and_lemmas": 18,
         "examples": 0
       },
       "family": "Pramana",
